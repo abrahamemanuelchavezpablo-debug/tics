@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<title>Proyecto Final TIC'S</title>
+
+<style>
+
+/* ================= FONDO ================= */
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(120deg,#0f0c29,#302b63,#24243e);
+    color:white;
+}
+
+/* ================= BIENVENIDA ================= */
+
+.intro{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.intro h1{
+    font-size:65px;
+    animation:flotar 3s infinite ease-in-out;
+}
+
+@keyframes flotar{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-20px);}
+    100%{transform:translateY(0);}
+}
+
+.intro button{
+    padding:15px 40px;
+    border:none;
+    border-radius:30px;
+    background:#00c6ff;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+/* ================= RULETA ================= */
+
+.ruleta{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    padding:60px;
+}
+
+.opcion{
+    width:160px;
+    height:160px;
+    border-radius:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    cursor:pointer;
+    background:linear-gradient(45deg,#ff00cc,#3333ff);
+    transition:0.4s;
+}
+
+.opcion:hover{
+    transform:scale(1.15) rotate(8deg);
+}
+
+/* ================= SUBMODULOS ================= */
+
+.submodulo{
+    display:none;
+    padding:60px;
+}
+
+.submodulo.activo{
+    display:block;
+    animation:entrada 1s ease;
+}
+
+@keyframes entrada{
+    0%{
+        transform:rotate(-180deg) scale(0);
+        opacity:0;
+    }
+    100%{
+        transform:rotate(0) scale(1);
+        opacity:1;
+    }
+}
+
+/* ================= CONTENIDO ================= */
+
+.contenido{
+    display:flex;
+    gap:30px;
+    margin-bottom:50px;
+    padding:25px;
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+}
+
+.texto{ width:50%; }
+.media{ width:50%; }
+
+img,video{
+    width:100%;
+    border-radius:15px;
+}
+
+/* ================= ARCHIVOS ================= */
+
+.archivo a{
+    display:inline-block;
+    margin-top:10px;
+    padding:10px 20px;
+    background:#00ff99;
+    color:black;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+/* ================= BOTONES ================= */
+
+.btn{
+    padding:10px 20px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#ffcc00;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= BIENVENIDA ================= -->
+
+<div class="intro">
+
+<h1>PROYECTO FINAL TIC'S</h1>
+
+<p>Bienvenido a mi proyecto de Tecnologías de la Información</p>
+
+<button onclick="ir()">ENTRAR A LA RULETA</button>
+
+</div>
+
+<!-- ================= RULETA ================= -->
+
+<div class="ruleta" id="ruleta">
+
+<div class="opcion" onclick="abrir('tercero')">3° SEM</div>
+<div class="opcion" onclick="abrir('cuarto')">4° SEM</div>
+<div class="opcion" onclick="abrir('quinto')">5° SEM</div>
+<div class="opcion" onclick="abrir('sexto')">6° SEM</div>
+
+</div>
+
+<!-- ================= TERCERO ================= -->
+
+<div class="submodulo" id="tercero">
+
+<h1>Tercer Semestre</h1>
+
+<div class="contenido">
+
+<div class="texto">
+<h2>CURP en Excel</h2>
+<p>
+La CURP es un identificador único en México.
+En Excel se automatizó su generación usando funciones como IZQUIERDA, EXTRAE, TEXTO y SI.
+Esto permite procesar datos personales de manera rápida, ordenada y sin errores humanos.
+</p>
+</div>
+
+<div class="media">
+<img src="imagen de exel.jpeg">
+<video controls src= "exel 1.mp4"></video>
+<video controls src="exel 2.mp4"></video>
+<video controls src="exel 3.mp4"></video>
+
+<div class="archivo">
+<a href="curp.pdf">Descargar Excel</a>
+</div>
+</div>
+
+</div>
+
+<div class="contenido">
+
+<div class="texto">
+<h2>Cartas Automáticas Word</h2>
+<p>
+Se utilizó la combinación de correspondencia en Word para generar cartas automáticas.
+Este sistema permite crear documentos personalizados desde una base de datos,
+ahorrando tiempo y reduciendo errores en trabajos masivos.
+</p>
+</div>
+
+<div class="media">
+<img src="imagen carta.jpeg">
+<video controls src="video de la carta.mp4"></video>
+
+<div class="archivo">
+<a href="carta.pdf">Descargar Word</a>
+</div>
+</div>
+
+</div>
+
+<button class="btn" onclick="volver()">Salir</button>
+
+</div>
+
+<!-- ================= CUARTO ================= -->
+
+<div class="submodulo" id="cuarto">
+
+<h1>Cuarto Semestre</h1>
+
+<div class="contenido">
+
+<div class="texto">
+<h2>BIOS y Recovery</h2>
+<p>
+El BIOS permite configurar la computadora antes del sistema operativo.
+Se accede con teclas como F10, ESC o F2.
+El modo Recovery ayuda a reparar errores del sistema y restaurar el equipo.
+</p>
+</div>
+
+<div class="media">
+<img src="bios.jpeg">
+<img src="bios 2.jpeg">
+<img src="bios 3.jpeg">
+</div>
+
+</div>
+
+<div class="contenido">
+
+<div class="texto">
+<h2>Ventoy</h2>
+<p>
+Ventoy permite crear USB booteables con múltiples sistemas operativos sin formatear.
+Se instala en una USB y permite ejecutar archivos ISO directamente.
+</p>
+</div>
+
+<div class="media">
+<img src="ventoy.jpeg">
+
+
+</div>
+</div>
+
+</div>
+
+<button class="btn" onclick="volver()">Salir</button>
+
+</div>
+
+<!-- ================= QUINTO ================= -->
+
+<div class="submodulo" id="quinto">
+
+<h1>Quinto Semestre</h1>
+
+<div class="contenido">
+
+<div class="texto">
+<h2>Base de Datos Access</h2>
+<p>
+Se desarrolló un sistema de inventario llamado “La Esquinita” en Microsoft Access.
+Permite registrar productos, controlar inventario y organizar información mediante tablas, formularios y consultas.
+</p>
+</div>
+
+<div class="media">
+<video controls src="acess.mp4"></video>
+
+<div class="archivo">
+<a href="proyecto de tercer semestre1.accdb">Descargar Access</a>
+</div>
+</div>
+
+</div>
+
+<button class="btn" onclick="volver()">Salir</button>
+
+</div>
+
+<!-- ================= SEXTO ================= -->
+
+<div class="submodulo" id="sexto">
+
+<h1>Sexto Semestre</h1>
+
+<div class="contenido">
+
+<div class="texto">
+<h2>Horario HTML</h2>
+<p>
+Se creó un horario de clases utilizando HTML y DIV, organizando la estructura de una página web con etiquetas básicas.
+</p>
+</div>
+
+<div class="media">
+<img src="horario codigi div.jpeg">
+<img src="codigo div 1.jpeg">
+<img src="codigo div 2.jpeg">
+<img src="codigo div 3.jpeg">
+</div>
+
+</div>
+
+<div class="contenido">
+
+<div class="texto">
+<h2>Uso de DIV</h2>
+<p>
+Las etiquetas DIV permiten organizar contenido, colores, posiciones y diseño en páginas web mediante CSS.
+</p>
+</div>
+
+<div class="media">
+<video controls src="codigo div.mp4"></video>
+</div>
+
+</div>
+
+<button class="btn" onclick="volver()">Salir</button>
+
+</div>
+
+<script>
+
+function ir(){
+    document.getElementById("ruleta").scrollIntoView({behavior:"smooth"});
+}
+
+function abrir(id){
+
+    document.querySelectorAll(".submodulo").forEach(e=>{
+        e.classList.remove("activo");
+    });
+
+    document.getElementById(id).classList.add("activo");
+
+    document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function volver(){
+
+    document.querySelectorAll(".submodulo").forEach(e=>{
+        e.classList.remove("activo");
+    });
+
+    document.getElementById("ruleta").scrollIntoView({behavior:"smooth"});
+}
+
+</script>
+
+</body>
+</html>
